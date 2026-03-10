@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư gửi Nhật Nam 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Pacifico&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream:  #FFF8F0;
+    --gold:   #F5A623;
+    --rose:   #E8436A;
+    --indigo: #3B2A8A;
+    --deep:   #0D0820;
+    --mint:   #3ECFB2;
+    --sky:    #5BC8F5;
+    --lavender: #C084FC;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #1a0e3a 0%, #0D0820 60%);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ======= STARS BG ======= */
+  #bg-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .bg-star {
+    position: absolute; border-radius: 50%; background: white;
+    animation: bg-twinkle var(--dur, 3s) ease-in-out infinite alternate;
+  }
+  @keyframes bg-twinkle {
+    from { opacity: 0.1; } to { opacity: 0.8; }
+  }
+
+  /* ======= SCENE ======= */
+  #scene { position: relative; z-index: 5; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+
+  /* ======= ENVELOPE ======= */
+  #envelope-wrap {
+    position: relative;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 60px rgba(245,166,35,0.35));
+    transition: transform 0.3s ease;
+    animation: env-float 3s ease-in-out infinite alternate;
+  }
+  #envelope-wrap:hover { transform: scale(1.04) rotate(1deg); }
+  @keyframes env-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-14px); }
+  }
+  #envelope-wrap:hover { animation: none; }
+
+  .envelope {
+    width: 300px; height: 200px;
+    position: relative;
+  }
+
+  /* body */
+  .env-body {
+    width: 300px; height: 200px;
+    background: linear-gradient(160deg, #ffecd2, #fcb69f);
+    border-radius: 4px 4px 12px 12px;
+    position: absolute; bottom: 0;
+    box-shadow: inset 0 -4px 12px rgba(0,0,0,0.1);
+  }
+  /* bottom triangle */
+  .env-body::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 110px solid #f4a070;
+  }
+  /* side folds */
+  .env-fold-left {
+    position: absolute; bottom: 0; left: 0;
+    border-bottom: 200px solid #e8896e;
+    border-right: 150px solid transparent;
+    border-radius: 0 0 0 12px;
+  }
+  .env-fold-right {
+    position: absolute; bottom: 0; right: 0;
+    border-bottom: 200px solid #da7558;
+    border-left: 150px solid transparent;
+    border-radius: 0 0 12px 0;
+  }
+
+  /* flap */
+  .env-flap {
+    width: 300px; height: 0;
+    position: absolute; top: 0; left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 120px solid #fcb69f;
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+  }
+  .env-flap.open {
+    transform: rotateX(180deg);
+  }
+
+  /* seal */
+  .seal {
+    position: absolute;
+    width: 52px; height: 52px;
+    background: radial-gradient(circle, #e8436a, #c0194a);
+    border-radius: 50%;
+    top: 80px; left: 124px;
+    z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(232,67,106,0.5);
+    transition: transform 0.4s, opacity 0.4s;
+  }
+  .seal.gone { transform: scale(0); opacity: 0; }
+
+  /* hint */
+  .env-hint {
+    position: absolute; bottom: -44px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.55);
+    font-size: 14px; letter-spacing: 2px;
+    white-space: nowrap;
+    animation: hint-pulse 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes hint-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+
+  /* ======= CARD CONTAINER ======= */
+  #card-scene {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #card-scene.visible { pointer-events: all; opacity: 1; }
+
+  #card {
+    width: min(420px, 90vw);
+    min-height: 560px;
+    background: linear-gradient(170deg, #fff9f4, #fff0e8);
+    border-radius: 24px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(245,166,35,0.3);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0) rotate(8deg);
+    transition: transform 0.7s cubic-bezier(0.34,1.56,0.64,1);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 32px 36px;
+  }
+  #card.shown { transform: scale(1) rotate(0deg); }
+
+  /* card decorative border */
+  #card::before {
+    content: '';
+    position: absolute; inset: 10px;
+    border: 1.5px dashed rgba(245,166,35,0.35);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .card-top-tag {
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    color: #c0844a; font-weight: 700; margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Pacifico', cursive;
+    font-size: 38px;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+  .card-age {
+    font-size: 15px; color: #b07050; font-weight: 600; margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  /* wish display area */
+  #wish-display {
+    width: 100%;
+    min-height: 160px;
+    background: rgba(255,230,200,0.4);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    border: 1px solid rgba(245,166,35,0.2);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  #wish-display.empty::after {
+    content: '✨ Nhấn vào các vật phẩm để xem lời chúc ✨';
+    color: #c0a08080;
+    font-size: 14px;
+    font-style: italic;
+  }
+  .wish-icon-big {
+    font-size: 52px; margin-bottom: 12px;
+    animation: wish-icon-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes wish-icon-pop {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .wish-text-main {
+    font-size: 18px; font-weight: 700; color: #5a2d1a; line-height: 1.6;
+    animation: wish-fade-up 0.5s ease 0.2s backwards;
+  }
+  .wish-text-sub {
+    font-size: 13px; color: #a07050; margin-top: 8px;
+    animation: wish-fade-up 0.5s ease 0.35s backwards;
+  }
+  @keyframes wish-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* now-playing bar */
+  #now-playing {
+    width: 100%; margin-top: 16px;
+    background: linear-gradient(90deg, #ffe0c0, #ffd0b0);
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex; align-items: center; gap: 10px;
+    opacity: 0; transition: opacity 0.4s;
+  }
+  #now-playing.active { opacity: 1; }
+  .np-icon { font-size: 20px; animation: np-spin 2s linear infinite; }
+  @keyframes np-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  .np-text { font-size: 13px; color: #7a3d1a; font-weight: 600; flex: 1; }
+  .np-bars {
+    display: flex; gap: 3px; align-items: flex-end; height: 20px;
+  }
+  .np-bar {
+    width: 4px; background: var(--rose); border-radius: 2px;
+    animation: np-bar-dance var(--spd, 0.6s) ease-in-out infinite alternate;
+  }
+  @keyframes np-bar-dance {
+    from { height: 4px; } to { height: 18px; }
+  }
+
+  /* items tray */
+  #items-hint {
+    margin-top: 20px;
+    font-size: 13px; color: #c09070; text-align: center;
+    opacity: 0; transition: opacity 0.5s 0.5s;
+  }
+  #items-hint.show { opacity: 1; }
+
+  /* close btn */
+  #close-btn {
+    position: absolute; top: 14px; right: 14px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(180,100,60,0.15);
+    border: 1.5px solid rgba(180,100,60,0.25); cursor: pointer;
+    font-size: 20px; color: #c08060;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 10;
+  }
+  #close-btn:hover { background: rgba(180,100,60,0.3); transform: scale(1.15) rotate(-10deg); }
+
+  /* ======= FALLING ITEMS ======= */
+  #items-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 20;
+    overflow: hidden;
+  }
+
+  .fall-item {
+    position: absolute;
+    top: -80px;
+    font-size: 44px;
+    cursor: pointer;
+    pointer-events: all;
+    user-select: none;
+    animation: item-fall var(--fall-dur, 5s) var(--fall-delay, 0s) cubic-bezier(0.25,0.46,0.45,0.94) infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    transition: transform 0.15s;
+    will-change: transform;
+  }
+  .fall-item:hover { transform: scale(1.3) rotate(15deg) !important; }
+  .fall-item.collected {
+    animation: item-collect 0.5s ease forwards !important;
+    pointer-events: none;
+  }
+  @keyframes item-fall {
+    0%   { transform: translateY(-80px) rotate(0deg); opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(calc(var(--spin, 1) * 360deg)); opacity: 0; }
+  }
+  @keyframes item-collect {
+    0%   { transform: scale(1); opacity: 1; }
+    50%  { transform: scale(1.8) rotate(20deg); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  /* ======= RIPPLE ======= */
+  .ripple {
+    position: fixed; border-radius: 50%;
+    border: 3px solid var(--color, white);
+    pointer-events: none; z-index: 30;
+    animation: ripple-expand 0.7s ease-out forwards;
+  }
+  @keyframes ripple-expand {
+    from { width: 0; height: 0; opacity: 0.8; transform: translate(-50%, -50%); }
+    to   { width: 180px; height: 180px; opacity: 0; transform: translate(-50%, -50%); }
+  }
+
+  /* ======= SPARKLE BURST ======= */
+  .sparkle {
+    position: fixed; font-size: 20px; pointer-events: none; z-index: 31;
+    animation: sparkle-fly var(--sd, 0.7s) ease-out forwards;
+  }
+  @keyframes sparkle-fly {
+    from { transform: translate(0,0) scale(1); opacity: 1; }
+    to   { transform: translate(var(--sx,0), var(--sy,-60px)) scale(0); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg-stars"></div>
+
+<!-- SCENE: envelope -->
+<div id="scene">
+  <div id="envelope-wrap" onclick="openEnvelope()">
+    <div class="envelope">
+      <div class="env-body"></div>
+      <div class="env-fold-left"></div>
+      <div class="env-fold-right"></div>
+      <div class="env-flap" id="env-flap"></div>
+      <div class="seal" id="seal">💌</div>
+    </div>
+    <div class="env-hint">👆 Nhấn để mở thư</div>
+  </div>
+</div>
+
+<!-- SCENE: card -->
+<div id="card-scene">
+  <div id="card">
+    <button id="close-btn" onclick="closeCard()" title="Đóng lá thư">💌</button>
+    <div class="card-top-tag">✦ Gửi tới ✦</div>
+    <div class="card-name">Nhật Nam</div>
+    <div class="card-age">🎂 8 tuổi · 09/03/2026</div>
+
+    <div id="wish-display" class="empty"></div>
+
+    <div id="now-playing">
+      <span class="np-icon">🎵</span>
+      <span class="np-text" id="np-label">Đang phát...</span>
+      <div class="np-bars">
+        <div class="np-bar" style="--spd:.4s"></div>
+        <div class="np-bar" style="--spd:.6s; animation-delay:.1s"></div>
+        <div class="np-bar" style="--spd:.5s; animation-delay:.2s"></div>
+        <div class="np-bar" style="--spd:.7s; animation-delay:.05s"></div>
+        <div class="np-bar" style="--spd:.45s; animation-delay:.15s"></div>
+      </div>
+    </div>
+
+    <div id="items-hint" class="show">👇 Bắt các vật phẩm rơi xuống bên dưới nhé!</div>
+  </div>
+</div>
+
+<!-- FALLING ITEMS LAYER -->
+<div id="items-layer"></div>
+
+<script>
+// =============================================
+//  DATA: items & wishes & melodies
+// =============================================
+const ITEMS = [
+  {
+    emoji: '🎂',
+    color: '#FF6B6B',
+    name: 'Bánh sinh nhật',
+    wish: 'Chúc bé Nhật Nam một ngày sinh nhật thật ngọt ngào như những chiếc bánh kem! Càng lớn càng ngoan ngoãn nhé! 🎂',
+    sub: 'Happy Birthday to you~ 🎶',
+    melody: [
+      [523,0.2],[523,0.1],[587,0.3],[523,0.3],[698,0.3],[659,0.6],
+      [523,0.2],[523,0.1],[587,0.3],[523,0.3],[784,0.3],[698,0.6],
+      [523,0.2],[523,0.1],[1047,0.3],[880,0.3],[698,0.3],[659,0.3],[587,0.6],
+      [932,0.2],[932,0.1],[880,0.3],[698,0.3],[784,0.3],[698,0.7],
+    ],
+  },
+  {
+    emoji: '🎁',
+    color: '#A78BFA',
+    name: 'Hộp quà',
+    wish: 'Mỗi ngày là một món quà, và bé chính là món quà tuyệt vời nhất của gia đình! Chúc bé nhận được thật nhiều điều bất ngờ! 🎁',
+    sub: 'Surprise, surprise! 🎀',
+    melody: [
+      [784,0.2],[880,0.2],[988,0.2],[1047,0.4],
+      [988,0.15],[880,0.15],[784,0.4],
+      [698,0.2],[784,0.2],[880,0.2],[988,0.4],
+      [880,0.15],[784,0.15],[698,0.5],
+      [523,0.15],[587,0.15],[659,0.15],[698,0.15],[784,0.6],
+    ],
+  },
+  {
+    emoji: '⭐',
+    color: '#FCD34D',
+    name: 'Ngôi sao',
+    wish: 'Bé Nhật Nam là một ngôi sao sáng chói! Hãy luôn tỏa sáng và mơ thật lớn nhé, bầu trời không phải là giới hạn! ⭐',
+    sub: 'Twinkle Twinkle Little Star~ ✨',
+    melody: [
+      [523,0.3],[523,0.3],[784,0.3],[784,0.3],[880,0.3],[880,0.3],[784,0.6],
+      [698,0.3],[698,0.3],[659,0.3],[659,0.3],[587,0.3],[587,0.3],[523,0.6],
+      [784,0.3],[784,0.3],[698,0.3],[698,0.3],[659,0.3],[659,0.3],[587,0.6],
+      [784,0.3],[784,0.3],[698,0.3],[698,0.3],[659,0.3],[659,0.3],[587,0.6],
+    ],
+  },
+  {
+    emoji: '🎈',
+    color: '#34D399',
+    name: 'Bóng bay',
+    wish: 'Chúc bé Nhật Nam nhẹ nhàng vui vẻ như quả bóng bay, luôn hướng lên cao và tràn đầy niềm vui mỗi ngày! 🎈',
+    sub: 'Bay cao, bay xa nhé! 🌈',
+    melody: [
+      [659,0.2],[784,0.2],[659,0.2],[523,0.3],
+      [587,0.2],[698,0.2],[587,0.2],[466,0.3],
+      [523,0.15],[587,0.15],[659,0.15],[698,0.15],[784,0.4],
+      [880,0.3],[784,0.15],[698,0.15],[659,0.5],
+      [523,0.2],[659,0.2],[784,0.6],
+    ],
+  },
+  {
+    emoji: '🦋',
+    color: '#60A5FA',
+    name: 'Bướm xinh',
+    wish: 'Như cánh bướm đang lớn dần, bé Nhật Nam ngày càng xinh đẹp và trưởng thành hơn! Chúc bé tự tin bay vào cuộc đời! 🦋',
+    sub: 'Rập rờn đôi cánh nhỏ 🌸',
+    melody: [
+      [349,0.3],[440,0.3],[523,0.3],[587,0.3],
+      [659,0.6],[587,0.3],[523,0.3],
+      [440,0.6],[349,0.3],[392,0.3],
+      [523,0.4],[466,0.2],[440,0.4],[392,0.2],
+      [349,0.8],
+    ],
+  },
+  {
+    emoji: '🌈',
+    color: '#F472B6',
+    name: 'Cầu vồng',
+    wish: 'Cuộc sống của bé Nhật Nam luôn rực rỡ như cầu vồng sau cơn mưa! Chúc bé mãi vui tươi, hạnh phúc và có thật nhiều màu sắc! 🌈',
+    sub: 'Somewhere over the rainbow~ 🎶',
+    melody: [
+      [523,0.5],[784,0.4],[659,0.3],[698,0.2],[784,0.6],
+      [880,0.3],[784,0.3],[698,0.3],[659,0.3],[523,0.5],
+      [659,0.3],[698,0.3],[784,0.5],[698,0.3],[659,0.4],
+      [587,0.3],[523,0.3],[466,0.3],[523,0.8],
+    ],
+  },
+  {
+    emoji: '💫',
+    color: '#FB923C',
+    name: 'Ánh sao',
+    wish: 'Mỗi khoảnh khắc của bé đều lung linh như ánh sao! Chúc Nhật Nam 8 tuổi thật nhiều kỷ niệm đẹp và yêu thương! 💫',
+    sub: 'Lấp lánh không ngừng ✨',
+    melody: [
+      [698,0.2],[784,0.2],[880,0.4],[784,0.2],[698,0.2],
+      [659,0.6],[523,0.2],[587,0.2],
+      [659,0.4],[698,0.2],[784,0.5],
+      [880,0.3],[988,0.3],[1047,0.6],
+      [880,0.2],[784,0.2],[698,0.4],[523,0.6],
+    ],
+  },
+  {
+    emoji: '🍭',
+    color: '#E879F9',
+    name: 'Kẹo ngọt',
+    wish: 'Chúc bé Nhật Nam ngọt ngào như kẹo, cuộc sống lúc nào cũng có nhiều điều thú vị chờ đón phía trước! 🍭',
+    sub: 'Ngọt ngào mãi mãi! 🍬',
+    melody: [
+      [880,0.15],[784,0.15],[698,0.15],[659,0.15],[587,0.15],[523,0.3],
+      [523,0.15],[587,0.15],[659,0.15],[698,0.15],[784,0.15],[880,0.3],
+      [880,0.2],[988,0.2],[1047,0.4],
+      [988,0.15],[880,0.15],[784,0.4],[698,0.15],[659,0.15],
+      [523,0.7],
+    ],
+  },
+];
+
+// =============================================
+//  AUDIO ENGINE
+// =============================================
+let audioCtx = null;
+let currentSource = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function stopCurrent() {
+  if (currentSource) {
+    try { currentSource.stop(); } catch(e) {}
+    currentSource = null;
+  }
+}
+
+function playMelody(notes) {
+  stopCurrent();
+  const ctx = getAudioCtx();
+  if (ctx.state === 'suspended') ctx.resume();
+
+  let t = ctx.currentTime + 0.05;
+  notes.forEach(([freq, dur]) => {
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.22, t + 0.03);
+    gain.gain.setValueAtTime(0.22, t + dur * 0.7);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+    t += dur;
+  });
+}
+
+// =============================================
+//  BG STARS
+// =============================================
+const bgStars = document.getElementById('bg-stars');
+for (let i = 0; i < 100; i++) {
+  const s = document.createElement('div');
+  s.className = 'bg-star';
+  const size = 1 + Math.random() * 2.5;
+  s.style.cssText = `
+    left:${Math.random()*100}%;top:${Math.random()*100}%;
+    width:${size}px;height:${size}px;
+    --dur:${1.5+Math.random()*3}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  bgStars.appendChild(s);
+}
+
+// =============================================
+//  ENVELOPE OPEN
+// =============================================
+let envelopeOpened = false;
+function openEnvelope() {
+  if (envelopeOpened) return;
+  envelopeOpened = true;
+
+  // flip flap
+  document.getElementById('env-flap').classList.add('open');
+  document.getElementById('seal').classList.add('gone');
+
+  // slide card out from envelope
+  setTimeout(() => {
+    document.getElementById('scene').style.opacity = '0';
+    document.getElementById('scene').style.pointerEvents = 'none';
+    document.getElementById('scene').style.transition = 'opacity 0.5s';
+  }, 600);
+
+  setTimeout(() => {
+    document.getElementById('card-scene').classList.add('visible');
+    setTimeout(() => document.getElementById('card').classList.add('shown'), 50);
+    startFallingItems();
+  }, 1000);
+}
+
+function closeCard() {
+  document.getElementById('card-scene').classList.remove('visible');
+  document.getElementById('scene').style.opacity = '1';
+  document.getElementById('scene').style.pointerEvents = 'all';
+  envelopeOpened = false;
+  document.getElementById('env-flap').classList.remove('open');
+  document.getElementById('seal').classList.remove('gone');
+  document.getElementById('card').classList.remove('shown');
+  clearItems();
+  stopCurrent();
+  resetWish();
+}
+
+// =============================================
+//  WISH DISPLAY
+// =============================================
+function showWish(item) {
+  const wd = document.getElementById('wish-display');
+  wd.classList.remove('empty');
+  wd.innerHTML = `
+    <div class="wish-icon-big">${item.emoji}</div>
+    <div class="wish-text-main">${item.wish}</div>
+    <div class="wish-text-sub">${item.sub}</div>
+  `;
+  wd.style.background = `${item.color}22`;
+  wd.style.borderColor = `${item.color}55`;
+
+  // now playing
+  document.getElementById('now-playing').classList.add('active');
+  document.getElementById('np-label').textContent = '♪ ' + item.name;
+  playMelody(item.melody);
+}
+
+function resetWish() {
+  const wd = document.getElementById('wish-display');
+  wd.classList.add('empty');
+  wd.innerHTML = '';
+  wd.style.background = '';
+  wd.style.borderColor = '';
+  document.getElementById('now-playing').classList.remove('active');
+}
+
+// =============================================
+//  FALLING ITEMS
+// =============================================
+let fallingInterval = null;
+let activeItems = [];
+
+function startFallingItems() {
+  spawnWave();
+  fallingInterval = setInterval(spawnWave, 6000);
+}
+
+function spawnWave() {
+  const count = 3 + Math.floor(Math.random() * 3);
+  const shuffled = [...ITEMS].sort(() => Math.random() - 0.5).slice(0, count);
+  shuffled.forEach((item, i) => {
+    setTimeout(() => spawnItem(item), i * 350);
+  });
+}
+
+function spawnItem(item) {
+  const layer = document.getElementById('items-layer');
+  const el = document.createElement('div');
+  el.className = 'fall-item';
+  el.textContent = item.emoji;
+  el.title = item.name;
+
+  const leftPct = 5 + Math.random() * 88;
+  const dur = 20 + Math.random() * 8;
+  const spin = Math.random() > 0.5 ? 1 : -1;
+
+  el.style.cssText = `
+    left: ${leftPct}%;
+    --fall-dur: ${dur}s;
+    --fall-delay: 0s;
+    --spin: ${spin};
+  `;
+
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    el.classList.add('collected');
+    createRipple(cx, cy, item.color);
+    createSparkles(cx, cy, item.color);
+    showWish(item);
+
+    setTimeout(() => el.remove(), 600);
+  });
+
+  layer.appendChild(el);
+  activeItems.push(el);
+
+  // auto-remove after fall
+  setTimeout(() => { if (el.parentNode) el.remove(); }, (dur + 1) * 1000);
+}
+
+function clearItems() {
+  if (fallingInterval) { clearInterval(fallingInterval); fallingInterval = null; }
+  document.getElementById('items-layer').innerHTML = '';
+  activeItems = [];
+}
+
+// =============================================
+//  EFFECTS
+// =============================================
+function createRipple(x, y, color) {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = x + 'px';
+  r.style.top  = y + 'px';
+  r.style.setProperty('--color', color);
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+}
+
+const sparkleChars = ['✨','⭐','🌟','💫','✦','❋'];
+function createSparkles(x, y, color) {
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+    const angle = (i / 8) * Math.PI * 2;
+    const dist  = 50 + Math.random() * 40;
+    s.style.cssText = `
+      left:${x}px; top:${y}px;
+      --sx: ${Math.cos(angle)*dist}px;
+      --sy: ${Math.sin(angle)*dist}px;
+      --sd: ${0.5 + Math.random()*0.4}s;
+      animation-delay: ${i*0.04}s;
+      font-size: ${14+Math.random()*14}px;
+    `;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1200);
+  }
+}
+</script>
+</body>
+</html>
